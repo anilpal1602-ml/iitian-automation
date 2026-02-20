@@ -1,0 +1,16 @@
+steps:
+  - name: "gcr.io/cloud-builders/docker"
+    args:
+      [
+        "build",
+        "-t",
+        "asia-south2-docker.pkg.dev/iitian-portfolio-487923/portfolio-build/portfolio:$SHORT_SHA",
+        "-t",
+        "asia-south2-docker.pkg.dev/iitian-portfolio-487923/portfolio-build/portfolio:latest",
+        "."
+      ]
+images:
+  - "asia-south2-docker.pkg.dev/iitian-portfolio-487923/portfolio-build/portfolio:$SHORT_SHA"
+  - "asia-south2-docker.pkg.dev/iitian-portfolio-487923/portfolio-build/portfolio:latest"
+options:
+  logging: CLOUD_LOGGING_ONLY
